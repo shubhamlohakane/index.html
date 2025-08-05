@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>InternHub - Latest Internships</title>
+  <meta charset="UTF-8">
+  <style>
+    body { font-family: sans-serif; background: #f0f0f0; padding: 20px; }
+    h1 { color: #222; }
+    .card {
+      background: white;
+      padding: 15px;
+      margin-bottom: 15px;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    .btn {
+      background: #007bff;
+      color: white;
+      padding: 8px 12px;
+      text-decoration: none;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+<body>
+  <h1>📋 InternHub - Latest Internships</h1>
+  <div id="internships">Loading internships...</div>
+
+  <script>
+    const sheetURL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTEkaXuFd-WCdzB9sOJiidszBaz5Lwnm4ai4sI2UMPg9yB9v0wlV2isW-5jwrrKUNfJmfccWEPTanWm/pub?output=csv';
+
+    fetch(sheetURL)
+      .then(res => res.text())
+      .then(csv => {
+        const rows = csv.trim().split('\n').slice(1);
+        const container = document.getElementById('internships');
+        container.innerHTML = '';
+
+        rows.forEach(row => {
+          const [title, company, location, link] = row.split(',');
+          container.innerHTML += `
+            <div class="card">
+              <h3>${title} @ ${company}</h3>
+              <p>📍 Location: ${location}</p>
+              <a class="btn" href="${link}" target="_blank">Apply Now</a>
+            </div>
+          `;
+        });
+      });
+  </script>
+</body>
+</html>
